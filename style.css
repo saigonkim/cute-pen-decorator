@@ -357,3 +357,13 @@ html, body { height: 100%; font-family: var(--font); background: var(--bg); colo
   .game-footer { flex-direction: column; align-items: center; }
   .btn-action { width: 100%; max-width: 300px; justify-content: center; }
 }
+
+/* ===== 캡처(다운로드/공유)용 숨김 처리 ===== */
+.exporting .bead-remove-btn { display: none !important; }
+.exporting .bead-slot:not(.filled) .bead-slot-ring { display: none !important; }
+.exporting .bead-slot-ring { 
+  border: none !important; 
+  box-shadow: none !important; 
+  background: transparent !important; 
+}
+.exporting .slot-plus { display: none !important; }

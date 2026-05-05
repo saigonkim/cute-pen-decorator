@@ -52,9 +52,9 @@ const THEMES = {
 // 캔버스 높이 기준 %, left는 펜 중앙(50%) 고정
 // 슬롯 0: 핀 하단(배럴 바로 위), 슬롯 1: 핀 중간, 슬롯 2: 핀 상단
 const SLOT_POSITIONS = [
-  { topPct: 44, leftPct: 50 },  // 슬롯 0: 핀 하단 (배럴 바로 위)
-  { topPct: 29, leftPct: 50 },  // 슬롯 1: 핀 중간
-  { topPct: 15, leftPct: 50 },  // 슬롯 2: 핀 상단 (캡 바로 아래)
+  { topPct: 22, leftPct: 50 },  // 슬롯 0: 핀 상단 (캐릭터 얼굴 바로 아래)
+  { topPct: 32, leftPct: 50 },  // 슬롯 1: 핀 중간
+  { topPct: 42, leftPct: 50 },  // 슬롯 2: 핀 하단 (배럴 바로 위)
 ];
 const MAX_BEADS = 3;
 // ── Canvas 배경 제거 ───────────────────────────────
@@ -405,6 +405,10 @@ function updateFooter() {
 // ── 공통: 공유용 캔버스(카드) 생성 ────────────────────────
 async function generateShareCanvas() {
   const canvas = document.getElementById('penCanvas');
+  
+  // 캡처 전에 불필요한 UI(X버튼, 점선 등) 숨김
+  canvas.classList.add('exporting');
+  
   const cvs = await html2canvas(canvas, {
     backgroundColor: null,
     scale: 2,
@@ -412,6 +416,9 @@ async function generateShareCanvas() {
     allowTaint: true,
     logging: false,
   });
+
+  // 캡처 후 다시 UI 복구
+  canvas.classList.remove('exporting');
 
   // 예쁜 카드 배경 합성
   const outCanvas = document.createElement('canvas');
