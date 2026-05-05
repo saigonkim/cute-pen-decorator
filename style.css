@@ -1,0 +1,359 @@
+/* ===== 리셋 & 변수 ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --pink:    #ff8fab;
+  --pink-l:  #ffc8d7;
+  --purple:  #c77dff;
+  --purple-l:#e0aaff;
+  --yellow:  #ffe066;
+  --mint:    #72efdd;
+  --bg:      #fff0f8;
+  --surface: #ffffffcc;
+  --border:  #ffd6e7;
+  --text:    #4a2c5e;
+  --text-s:  #9b72b0;
+  --shadow:  0 8px 32px rgba(199,125,255,0.18);
+  --radius:  20px;
+  --font:    'Nunito', sans-serif;
+}
+html, body { height: 100%; font-family: var(--font); background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+/* ===== 파티클 ===== */
+.particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.particle  { position: absolute; border-radius: 50%; opacity: 0.35; animation: float linear infinite; }
+@keyframes float {
+  0%   { transform: translateY(100vh) rotate(0deg);   opacity: 0; }
+  10%  { opacity: 0.4; }
+  90%  { opacity: 0.4; }
+  100% { transform: translateY(-120px) rotate(720deg); opacity: 0; }
+}
+
+/* ===== 헤더 ===== */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #fff0f8ee, #f3e8ffee);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--border);
+  box-shadow: 0 4px 20px rgba(199,125,255,0.12);
+}
+.header-logo { display: flex; align-items: center; gap: 10px; }
+.logo-icon   { font-size: 1.8rem; }
+.logo-text   { font-size: 1.25rem; font-weight: 900; background: linear-gradient(135deg, var(--pink), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.btn-start   {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 24px; border: none; border-radius: 50px; cursor: pointer;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: #fff; font-family: var(--font); font-size: 0.95rem; font-weight: 800;
+  box-shadow: 0 4px 18px rgba(199,125,255,0.45); transition: all 0.25s ease;
+}
+.btn-start:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 8px 28px rgba(199,125,255,0.55); }
+
+/* ===== 랜딩 ===== */
+.landing {
+  min-height: calc(100vh - 68px);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; z-index: 1;
+}
+.landing-content {
+  text-align: center;
+  background: var(--surface); backdrop-filter: blur(16px);
+  border: 2px solid var(--border); border-radius: 32px;
+  padding: 48px 60px; box-shadow: var(--shadow);
+  max-width: 720px; width: 92%;
+}
+.landing-badge {
+  display: inline-block; padding: 6px 18px; border-radius: 50px;
+  background: linear-gradient(135deg, var(--pink-l), var(--purple-l));
+  font-size: 0.78rem; font-weight: 900; letter-spacing: 1.5px;
+  color: var(--purple); margin-bottom: 20px;
+}
+.landing-title {
+  font-size: 2.5rem; font-weight: 900; line-height: 1.2;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 14px;
+}
+.landing-subtitle { font-size: 1rem; color: var(--text-s); font-weight: 600; line-height: 1.7; margin-bottom: 36px; }
+.landing-pens { display: flex; justify-content: center; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+.landing-pen-wrap {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  background: #ffffff;
+  border-radius: 18px; padding: 12px 10px;
+  border: 1.5px solid rgba(255,214,231,0.6);
+}
+.landing-pen-wrap span { font-size: 0.75rem; font-weight: 800; color: var(--text-s); }
+.preview-pen {
+  height: 140px; width: auto; object-fit: contain;
+  filter: drop-shadow(0 6px 16px rgba(199,125,255,0.35));
+  mix-blend-mode: multiply;
+  animation: penBounce 3s ease-in-out infinite;
+}
+.landing-pen-wrap:nth-child(1) .preview-pen { animation-delay: 0s; }
+.landing-pen-wrap:nth-child(2) .preview-pen { animation-delay: 0.35s; }
+.landing-pen-wrap:nth-child(3) .preview-pen { animation-delay: 0.7s; }
+.landing-pen-wrap:nth-child(4) .preview-pen { animation-delay: 1.05s; }
+@keyframes penBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.preview-pen:hover { transform: translateY(-16px) scale(1.07) !important; animation-play-state: paused; }
+.btn-landing {
+  padding: 16px 52px; border: none; border-radius: 50px; cursor: pointer;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: #fff; font-family: var(--font); font-size: 1.1rem; font-weight: 900;
+  box-shadow: 0 6px 24px rgba(199,125,255,0.5); transition: all 0.25s ease;
+}
+.btn-landing:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 32px rgba(199,125,255,0.6); }
+
+/* ===== 게임 레이아웃 ===== */
+.game-area {
+  position: relative; z-index: 1;
+  min-height: calc(100vh - 68px);
+  display: flex; flex-direction: column; padding: 20px 16px 0;
+}
+.game-layout {
+  display: grid; grid-template-columns: 152px 1fr 210px;
+  gap: 20px; flex: 1; max-width: 1100px; width: 100%; margin: 0 auto;
+}
+
+/* ===== 패널 공통 ===== */
+.panel-title {
+  font-size: 0.8rem; font-weight: 800; letter-spacing: 1px;
+  color: var(--text-s); text-transform: uppercase;
+  margin-bottom: 14px; padding-bottom: 8px;
+  border-bottom: 2px dashed var(--border);
+}
+
+/* ===== 왼쪽 펜 선택 ===== */
+.pen-selector {
+  background: var(--surface); backdrop-filter: blur(12px);
+  border: 2px solid var(--border); border-radius: var(--radius);
+  padding: 20px 14px; box-shadow: var(--shadow);
+  align-self: start; position: sticky; top: 88px;
+}
+.pen-list { display: flex; flex-direction: column; gap: 10px; }
+.pen-thumb {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 10px 6px; border-radius: 14px; cursor: pointer;
+  border: 2.5px solid transparent; transition: all 0.22s ease;
+}
+.pen-thumb:hover  { background: #f3e8ff; transform: scale(1.04); }
+.pen-thumb.active { border-color: var(--purple); background: linear-gradient(135deg,#f9e8ff,#ffe0f0); box-shadow: 0 4px 16px rgba(199,125,255,0.28); }
+.pen-thumb img    { height: 72px; width: auto; object-fit: contain; filter: drop-shadow(0 3px 8px rgba(0,0,0,0.12)); transition: transform 0.2s; }
+.pen-thumb:hover img { transform: translateY(-3px); }
+.pen-thumb-label  { font-size: 0.7rem; font-weight: 800; color: var(--text-s); text-align: center; }
+.pen-thumb.active .pen-thumb-label { color: var(--purple); }
+
+/* ===== 가운데 스테이지 ===== */
+.pen-stage { display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 8px; }
+.stage-label {
+  font-size: 1.5rem; font-weight: 900;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+/* 비즈 진행 표시 */
+.bead-progress { display: flex; align-items: center; gap: 8px; }
+.bead-dot {
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 2.5px solid var(--pink-l); background: #fff;
+  transition: all 0.3s ease;
+}
+.bead-dot.filled {
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  border-color: var(--purple);
+  box-shadow: 0 2px 8px rgba(199,125,255,0.5);
+  animation: dotPop 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+}
+@keyframes dotPop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+.bead-count { font-size: 0.82rem; font-weight: 800; color: var(--text-s); margin-left: 4px; }
+.bead-count.full { color: var(--purple); }
+
+/* ===== 비즈펜 캔버스 ===== */
+.pen-canvas {
+  position: relative;
+  background: #ffffff;
+  border: 2.5px solid var(--border); border-radius: 28px;
+  box-shadow: var(--shadow);
+  width: 100%; min-height: 480px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+/* 배경 도트 패턴 */
+.pen-canvas::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(199,125,255,0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border-radius: 26px;
+}
+
+.pen-main-img {
+  height: 420px; width: auto; object-fit: contain;
+  filter: drop-shadow(0 12px 32px rgba(199,125,255,0.3));
+  mix-blend-mode: multiply;
+  display: block; position: relative; z-index: 1;
+  transition: filter 0.3s ease;
+}
+
+/* ===== 비즈 슬롯 레이어 ===== */
+.bead-slots {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 각 슬롯은 absolute로 JS에서 위치 설정 */
+.bead-slot {
+  position: absolute;
+  width: 66px; height: 66px;
+  transform: translate(-50%, -50%);
+  pointer-events: all;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.bead-slot-ring {
+  width: 60px; height: 60px; border-radius: 50%;
+  border: 3px dashed rgba(199,125,255,0.45);
+  background: #ffffff;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.22s ease;
+  box-shadow: 0 2px 10px rgba(199,125,255,0.12);
+}
+.bead-slot.drag-over .bead-slot-ring {
+  border-color: var(--purple); border-style: solid;
+  background: rgba(199,125,255,0.18);
+  transform: scale(1.15);
+  box-shadow: 0 0 0 4px rgba(199,125,255,0.2), 0 6px 20px rgba(199,125,255,0.35);
+}
+.bead-slot.filled .bead-slot-ring {
+  border-style: solid; border-color: rgba(199,125,255,0.3);
+  background: rgba(255,255,255,0.2);
+}
+.slot-plus { font-size: 1.3rem; color: rgba(199,125,255,0.5); font-weight: 900; pointer-events: none; }
+
+.bead-slot img {
+  width: 56px; height: 56px; object-fit: contain;
+  filter: drop-shadow(0 3px 10px rgba(0,0,0,0.18));
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  animation: beadSnap 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+}
+@keyframes beadSnap {
+  0%   { transform: scale(0) rotate(-30deg); opacity: 0; }
+  70%  { transform: scale(1.15) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg);   opacity: 1; }
+}
+
+/* 슬롯 위 제거 버튼 */
+.bead-remove-btn {
+  position: absolute; top: -2px; right: -2px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--pink); color: #fff; border: none; cursor: pointer;
+  font-size: 0.6rem; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(255,100,150,0.45);
+  transition: transform 0.15s; z-index: 10;
+}
+.bead-remove-btn:hover { transform: scale(1.25); }
+
+.stage-hint { font-size: 0.8rem; color: var(--text-s); font-weight: 600; }
+
+/* ===== 오른쪽 파츠 패널 ===== */
+.parts-panel {
+  background: var(--surface); backdrop-filter: blur(12px);
+  border: 2px solid var(--border); border-radius: var(--radius);
+  padding: 20px 14px; box-shadow: var(--shadow);
+  align-self: start; position: sticky; top: 88px;
+}
+.parts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.part-item {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 10px 6px; border-radius: 14px; cursor: grab;
+  border: 2px solid transparent; background: #fff;
+  transition: all 0.22s ease; user-select: none;
+}
+.part-item:hover {
+  border-color: var(--pink-l); background: #fff0f8;
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 6px 20px rgba(255,143,171,0.25);
+}
+.part-item:active { cursor: grabbing; transform: scale(0.95); }
+.part-item.dragging { opacity: 0.35; transform: scale(0.9); }
+.part-item img {
+  width: 58px; height: 58px; object-fit: contain;
+  filter: drop-shadow(0 3px 8px rgba(0,0,0,0.1));
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.part-label { font-size: 0.67rem; font-weight: 800; color: var(--text-s); text-align: center; }
+.parts-hint { font-size: 0.72rem; color: var(--text-s); text-align: center; font-weight: 600; line-height: 1.5; }
+
+/* ===== 게임 푸터 ===== */
+.game-footer {
+  display: flex; justify-content: center; gap: 16px;
+  padding: 18px; margin-top: 20px;
+  background: var(--surface); backdrop-filter: blur(12px);
+  border-top: 2px solid var(--border);
+  position: sticky; bottom: 0; z-index: 50;
+}
+.btn-action {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 28px; border-radius: 50px; border: none; cursor: pointer;
+  font-family: var(--font); font-size: 0.9rem; font-weight: 800;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: #fff; box-shadow: 0 4px 18px rgba(199,125,255,0.4);
+  transition: all 0.25s ease;
+}
+.btn-action:disabled { background: #e0d0eb; color: #b0a0c0; box-shadow: none; cursor: not-allowed; opacity: 0.65; }
+.btn-action:not(:disabled):hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 8px 28px rgba(199,125,255,0.55); }
+
+/* ===== 팝업 ===== */
+.popup-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(74,44,94,0.45); backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+}
+.popup {
+  background: #fff; border-radius: 28px; padding: 48px 52px; text-align: center;
+  box-shadow: 0 20px 60px rgba(199,125,255,0.4); border: 3px solid var(--purple-l);
+  animation: popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+  max-width: 360px; width: 90%;
+}
+@keyframes popIn { 0% { transform: scale(0.5) rotate(-8deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+.popup-emoji { font-size: 3.5rem; margin-bottom: 12px; }
+.popup-title { font-size: 1.6rem; font-weight: 900; margin-bottom: 10px; }
+.popup-text  { font-size: 0.95rem; color: var(--text-s); font-weight: 600; line-height: 1.6; margin-bottom: 24px; }
+.btn-popup   {
+  padding: 12px 40px; border-radius: 50px; border: none; cursor: pointer;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: #fff; font-family: var(--font); font-size: 1rem; font-weight: 800;
+  box-shadow: 0 4px 18px rgba(199,125,255,0.45); transition: all 0.2s;
+}
+.btn-popup:hover { transform: scale(1.05); }
+
+/* ===== 드래그 고스트 ===== */
+.drag-ghost {
+  position: fixed; pointer-events: none; z-index: 999;
+  width: 72px; height: 72px; object-fit: contain;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 8px 20px rgba(199,125,255,0.6));
+  opacity: 0.92;
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 900px) {
+  .game-layout { grid-template-columns: 1fr; }
+  .pen-selector { position: static; }
+  .pen-list { flex-direction: row; overflow-x: auto; gap: 10px; padding-bottom: 4px; }
+  .pen-thumb { min-width: 76px; }
+  .parts-panel { position: static; }
+  .pen-canvas { min-height: 380px; }
+  .pen-main-img { height: 340px; }
+  .landing-content { padding: 36px 24px; }
+  .landing-title { font-size: 1.9rem; }
+  .landing-pens { gap: 14px; }
+  .preview-pen { height: 100px; }
+  .game-footer { flex-direction: column; align-items: center; }
+  .btn-action { width: 100%; max-width: 300px; justify-content: center; }
+}

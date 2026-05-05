@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>귀여운 비즈펜 꾸미기 🖊️</title>
+  <meta name="description" content="비즈펜 핀에 귀여운 비즈 파츠를 꽂아보세요! 토끼, 디저트, 여름과일, 자연 테마." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="particles" id="particles"></div>
+
+  <!-- 헤더 -->
+  <header class="header">
+    <div class="header-logo">
+      <span class="logo-icon">🖊️</span>
+      <span class="logo-text">비즈펜 꾸미기</span>
+    </div>
+    <button class="btn-start" id="btnStart" onclick="toggleGame()">
+      <span class="btn-icon">✨</span>
+      <span class="btn-label">START GAME</span>
+    </button>
+  </header>
+
+  <!-- 랜딩 -->
+  <main class="landing" id="landing">
+    <div class="landing-content">
+      <div class="landing-badge">🎀 BEAD PEN STUDIO</div>
+      <h1 class="landing-title">나만의 비즈펜을<br>꾸며봐요!</h1>
+      <p class="landing-subtitle">펜 핀에 귀여운 비즈 파츠를 꽂아서<br>세상에 하나뿐인 펜을 완성하세요 ✨</p>
+      <div class="landing-pens">
+        <div class="landing-pen-wrap"><img src="assets/rabbit_pen.png" class="preview-pen" alt="토끼 펜" /><span>토끼</span></div>
+        <div class="landing-pen-wrap"><img src="assets/dessert_pen.png" class="preview-pen" alt="디저트 펜" /><span>디저트</span></div>
+        <div class="landing-pen-wrap"><img src="assets/summer_pen.png" class="preview-pen" alt="여름 펜" /><span>여름</span></div>
+        <div class="landing-pen-wrap"><img src="assets/nature_pen.png" class="preview-pen" alt="자연 펜" /><span>자연</span></div>
+      </div>
+      <button class="btn-landing" onclick="toggleGame()">게임 시작하기 🌟</button>
+    </div>
+  </main>
+
+  <!-- 게임 화면 -->
+  <section class="game-area" id="gameArea" style="display:none">
+    <div class="game-layout">
+
+      <!-- 왼쪽: 펜 선택 -->
+      <aside class="pen-selector">
+        <h2 class="panel-title">펜 선택</h2>
+        <div class="pen-list" id="penList"></div>
+      </aside>
+
+      <!-- 가운데: 비즈펜 스테이지 -->
+      <div class="pen-stage">
+        <div class="stage-label" id="stageLabel">토끼 펜</div>
+        <div class="bead-progress" id="beadProgress">
+          <span class="bead-dot" id="bdot0"></span>
+          <span class="bead-dot" id="bdot1"></span>
+          <span class="bead-dot" id="bdot2"></span>
+          <span class="bead-count" id="beadCount">0 / 3 비즈</span>
+        </div>
+
+        <!-- 핀+비즈 합성 캔버스 영역 -->
+        <div class="pen-canvas" id="penCanvas">
+          <!-- 펜 이미지 -->
+          <img class="pen-main-img" id="penMainImg" src="assets/rabbit_pen.png" alt="선택된 펜" />
+
+          <!-- 비즈 슬롯: 핀 위에 절대 위치로 렌더 -->
+          <div class="bead-slots" id="beadSlots">
+            <div class="bead-slot" id="bslot-0" data-slot="0"
+              ondragover="onDragOver(event)" ondrop="onDrop(event,0)" ondragleave="onDragLeave(event)">
+              <div class="bead-slot-ring"><span class="slot-plus">+</span></div>
+            </div>
+            <div class="bead-slot" id="bslot-1" data-slot="1"
+              ondragover="onDragOver(event)" ondrop="onDrop(event,1)" ondragleave="onDragLeave(event)">
+              <div class="bead-slot-ring"><span class="slot-plus">+</span></div>
+            </div>
+            <div class="bead-slot" id="bslot-2" data-slot="2"
+              ondragover="onDragOver(event)" ondrop="onDrop(event,2)" ondragleave="onDragLeave(event)">
+              <div class="bead-slot-ring"><span class="slot-plus">+</span></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="stage-hint">파츠 패널에서 비즈를 드래그하세요!</p>
+      </div>
+
+      <!-- 오른쪽: 파츠 패널 -->
+      <aside class="parts-panel">
+        <h2 class="panel-title">비즈 파츠</h2>
+        <div class="parts-grid" id="partsGrid"></div>
+        <p class="parts-hint">드래그해서 핀에 꽂아보세요 🪡</p>
+      </aside>
+
+    </div>
+
+    <!-- 푸터 -->
+    <footer class="game-footer">
+      <button class="btn-action" id="btnDownload" onclick="downloadPen()" disabled>
+        <span>⬇️</span> DOWNLOAD AS IMAGE
+      </button>
+      <button class="btn-action" id="btnShare" onclick="sharePen()" disabled>
+        <span>📤</span> SHARE MY PEN
+      </button>
+    </footer>
+  </section>
+
+  <!-- 완성 팝업 -->
+  <div class="popup-overlay" id="popupOverlay" style="display:none">
+    <div class="popup">
+      <div class="popup-emoji">🎉</div>
+      <h2 class="popup-title">비즈펜 완성!</h2>
+      <p class="popup-text">3개 비즈를 모두 꽂았어요!<br>이미지를 저장하거나 공유해보세요 📸</p>
+      <button class="btn-popup" onclick="closePopup()">확인 ✨</button>
+    </div>
+  </div>
+
+  <!-- 드래그 고스트 -->
+  <img class="drag-ghost" id="dragGhost" style="display:none" alt="" />
+
+  <script src="game.js"></script>
+</body>
+</html>
