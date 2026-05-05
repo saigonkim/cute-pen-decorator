@@ -349,6 +349,7 @@ html, body { height: 100%; font-family: var(--font); background: var(--bg); colo
 /* ===== 반응형 ===== */
 @media (max-width: 900px) {
   .game-layout { grid-template-columns: 1fr; }
+  .pen-selector, .pen-stage, .parts-panel { min-width: 0; }
   .pen-selector { position: static; }
   .pen-list { flex-direction: row; overflow-x: auto; gap: 10px; padding-bottom: 4px; }
   .pen-thumb { min-width: 76px; }
@@ -359,7 +360,11 @@ html, body { height: 100%; font-family: var(--font); background: var(--bg); colo
   .landing-title { font-size: 1.9rem; }
   .landing-pens { gap: 14px; }
   .preview-pen { height: 100px; }
-  .game-footer { flex-direction: column; align-items: center; }
+  .game-area { padding: 20px 4% 0; }
+  .header { padding: 12px 4%; }
+  .logo-text { font-size: 1.1rem; }
+  .btn-start { padding: 8px 16px; font-size: 0.85rem; }
+  .game-footer { flex-direction: column; align-items: center; padding: 18px 4%; }
   .btn-action { width: 100%; max-width: 300px; justify-content: center; }
 }
 

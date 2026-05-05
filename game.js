@@ -262,9 +262,9 @@ function updateProgress() {
   const slotsFilled = Object.values(state.slots).filter(v => v !== null).length;
   document.getElementById('beadCount').innerText = `${slotsFilled} / ${MAX_BEADS} 비즈`;
   
-  for (let i = 1; i <= MAX_BEADS; i++) {
+  for (let i = 0; i < MAX_BEADS; i++) {
     const dot = document.getElementById(`bdot${i}`);
-    if (i <= slotsFilled) dot.classList.add('filled');
+    if (i < slotsFilled) dot.classList.add('filled');
     else dot.classList.remove('filled');
   }
 
