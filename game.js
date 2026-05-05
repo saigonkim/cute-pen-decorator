@@ -259,14 +259,32 @@ function removeBead(i) {
 }
 
 function updateProgress() {
-  const filled = state.slots.filter(Boolean).length;
-  for (let i = 0; i < MAX_BEADS; i++) {
+  const slotsFilled = Object.values(state.slots).filter(v => v !== null).length;
+  document.getElementById('beadCount').innerText = `${slotsFilled} / ${MAX_BEADS} 비즈`;
+  
+  for (let i = 1; i <= MAX_BEADS; i++) {
     const dot = document.getElementById(`bdot${i}`);
-    dot.className = 'bead-dot' + (i < filled ? ' filled' : '');
+    if (i <= slotsFilled) dot.classList.add('filled');
+    else dot.classList.remove('filled');
   }
-  const countEl = document.getElementById('beadCount');
-  countEl.textContent = `${filled} / ${MAX_BEADS} 비즈`;
-  countEl.className   = 'bead-count' + (filled === MAX_BEADS ? ' full' : '');
+
+  const isFull = slotsFilled === MAX_BEADS;
+  document.getElementById('beadCount').classList.toggle('full', isFull);
+  
+  if (isFull) {
+    // 꽉 차면 폭죽 파티콜
+    if (window.confetti) {
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#ff8fab', '#c77dff', '#72efdd', '#ffe066']
+      });
+    }
+    setTimeout(() => {
+      document.getElementById('popupOverlay').style.display = 'flex';
+    }, 400);
+  }
 }
 
 // ── 파츠 패널 렌더 ───────────────────────────────

@@ -187,8 +187,13 @@ html, body { height: 100%; font-family: var(--font); background: var(--bg); colo
   border-radius: 26px;
 }
 
+.pen-image-wrapper {
+  position: relative;
+  display: inline-block;
+  height: 420px;
+}
 .pen-main-img {
-  height: 420px; width: auto; object-fit: contain;
+  height: 100%; width: auto; object-fit: contain;
   filter: drop-shadow(0 12px 32px rgba(199,125,255,0.3));
   mix-blend-mode: multiply;
   display: block; position: relative; z-index: 1;
@@ -349,7 +354,7 @@ html, body { height: 100%; font-family: var(--font); background: var(--bg); colo
   .pen-thumb { min-width: 76px; }
   .parts-panel { position: static; }
   .pen-canvas { min-height: 380px; }
-  .pen-main-img { height: 340px; }
+  .pen-image-wrapper { height: 340px; }
   .landing-content { padding: 36px 24px; }
   .landing-title { font-size: 1.9rem; }
   .landing-pens { gap: 14px; }
