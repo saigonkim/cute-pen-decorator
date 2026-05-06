@@ -509,13 +509,22 @@ async function sharePen() {
     // 센스있는 공유 메시지 구성
     const themeNames = { rabbit: '토끼', dessert: '디저트', summer: '여름', nature: '자연' };
     const shareTitle = `✨ 나만의 ${themeNames[state.theme]} 비즈펜 ✨`;
-    const shareText = `귀여운 파츠들을 조합해서 세상에 하나뿐인 나만의 '${themeNames[state.theme]} 비즈펜'을 만들었어요! 💖\n\n지금 바로 비즈펜 스튜디오에서 나만의 볼펜을 꾸며보세요! 🖊️🎀\n#비즈펜 #다꾸 #볼펜꾸미기 #힐링게임`;
+    const shareText = `귀여운 파츠들을 조합해서 세상에 하나뿐인 나만의 '${themeNames[state.theme]} 비즈펜'을 만들었어요! 💖\n지금 바로 비즈펜 스튜디오에서 나만의 볼펜을 꾸며보세요! 🖊️🎀\n#비즈펜 #다꾸 #볼펜꾸미기 #힐링게임`;
+    const shareUrl = 'https://cute-pen-decorator-kqxr.vercel.app/';
 
     if (navigator.share && navigator.canShare?.({ files: [file] })) {
       await navigator.share({ 
         title: shareTitle, 
         text: shareText, 
+        url: shareUrl,
         files: [file] 
+      });
+    } else if (navigator.share) {
+      // 파일 공유는 미지원하지만 텍스트 공유는 지원하는 모바일 환경
+      await navigator.share({ 
+        title: shareTitle, 
+        text: shareText, 
+        url: shareUrl
       });
     } else {
       // Web Share API 미지원 브라우저 (데스크톱 등) 처리

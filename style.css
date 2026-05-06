@@ -232,16 +232,17 @@ html, body { height: 100%; font-family: var(--font); background: var(--bg); colo
   box-shadow: 0 0 0 4px rgba(199,125,255,0.2), 0 6px 20px rgba(199,125,255,0.35);
 }
 .bead-slot.filled .bead-slot-ring {
-  border-style: solid; border-color: rgba(199,125,255,0.3);
-  background: rgba(255,255,255,0.2);
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
 }
 .slot-plus { font-size: 1.3rem; color: rgba(199,125,255,0.5); font-weight: 900; pointer-events: none; }
 
 .bead-slot img {
-  width: 56px; height: 56px; object-fit: contain;
-  filter: drop-shadow(0 3px 10px rgba(0,0,0,0.18));
+  width: 76px; height: 76px; object-fit: contain;
+  filter: drop-shadow(0 3px 8px rgba(0,0,0,0.25));
   pointer-events: none;
-  mix-blend-mode: multiply;
+  /* mix-blend-mode 제거하여 투명하게 비치는 현상(유령처럼 보이는 현상) 방지 */
   animation: beadSnap 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
 }
 @keyframes beadSnap {
@@ -354,6 +355,8 @@ html, body { height: 100%; font-family: var(--font); background: var(--bg); colo
   .pen-list { flex-direction: row; overflow-x: auto; gap: 10px; padding-bottom: 4px; }
   .pen-thumb { min-width: 76px; }
   .parts-panel { position: static; }
+  .parts-grid { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 12px; padding-bottom: 8px; }
+  .part-item { flex: 0 0 100px; }
   .pen-canvas { min-height: 380px; }
   .pen-image-wrapper { height: 340px; }
   .landing-content { padding: 36px 24px; }
