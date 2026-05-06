@@ -13,6 +13,7 @@ const THEMES = {
       { id: 'heart',  label: '하트',   src: 'assets/rabbit_heart.png' },
       { id: 'bread',  label: '식빵',   src: 'assets/rabbit_bread.png' },
       { id: 'gim',    label: '김',     src: 'assets/rabbit_gim.png' },
+      { id: 'carrot', label: '당근',   src: 'assets/rabbit_carrot.png' },
     ]
   },
   dessert: {
@@ -23,6 +24,7 @@ const THEMES = {
       { id: 'lollipop', label: '막대사탕', src: 'assets/dessert_lollipop.png' },
       { id: 'mochi_g',  label: '초록모찌', src: 'assets/dessert_mochi_green.png' },
       { id: 'paperbag', label: '종이봉투', src: 'assets/dessert_paperbag.png' },
+      { id: 'donut',    label: '도넛',     src: 'assets/dessert_donut.png' },
     ]
   },
   summer: {
@@ -33,6 +35,7 @@ const THEMES = {
       { id: 'watermelon', label: '수박',     src: 'assets/summer_watermelon.png' },
       { id: 'mochi_p',    label: '핑크모찌', src: 'assets/summer_mochi_pink.png' },
       { id: 'peach',      label: '복숭아',   src: 'assets/summer_peach.png' },
+      { id: 'icecream',   label: '아이스크림', src: 'assets/summer_icecream.png' },
     ]
   },
   nature: {
@@ -43,6 +46,7 @@ const THEMES = {
       { id: 'turtle_b', label: '파란거북', src: 'assets/nature_turtle_blue.png' },
       { id: 'fig',      label: '무화과',   src: 'assets/nature_fig.png' },
       { id: 'melon',    label: '수박(통)', src: 'assets/nature_watermelon_whole.png' },
+      { id: 'clover',   label: '네잎클로버', src: 'assets/nature_clover.png' },
     ]
   }
 };
