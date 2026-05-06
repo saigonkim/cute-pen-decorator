@@ -114,7 +114,11 @@
       <!-- 오른쪽: 파츠 패널 -->
       <aside class="parts-panel">
         <h2 class="panel-title">비즈 파츠</h2>
-        <div class="parts-grid" id="partsGrid"></div>
+        <div class="parts-scroll-wrapper">
+          <button class="scroll-btn left" onclick="scrollParts(-1)" aria-label="이전 파츠">◀</button>
+          <div class="parts-grid" id="partsGrid"></div>
+          <button class="scroll-btn right" onclick="scrollParts(1)" aria-label="다음 파츠">▶</button>
+        </div>
         <p class="parts-hint">드래그해서 핀에 꽂아보세요 🪡</p>
       </aside>
 

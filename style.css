@@ -355,8 +355,14 @@ html, body { height: 100%; font-family: var(--font); background: var(--bg); colo
   .pen-list { flex-direction: row; overflow-x: auto; gap: 10px; padding-bottom: 4px; }
   .pen-thumb { min-width: 76px; }
   .parts-panel { position: static; }
-  .parts-grid { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 12px; padding-bottom: 8px; }
+  .parts-scroll-wrapper { position: relative; display: flex; align-items: center; }
+  .parts-grid { display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-behavior: smooth; gap: 12px; padding: 0 4px 8px; width: 100%; -ms-overflow-style: none; scrollbar-width: none; }
+  .parts-grid::-webkit-scrollbar { display: none; }
   .part-item { flex: 0 0 100px; }
+  .scroll-btn { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 2px solid var(--pink-l); color: var(--purple); font-size: 1rem; cursor: pointer; position: absolute; z-index: 10; box-shadow: 0 2px 6px rgba(199,125,255,0.2); }
+  .scroll-btn.left { left: -10px; }
+  .scroll-btn.right { right: -10px; }
+  .scroll-btn:active { background: var(--pink-l); }
   .pen-canvas { min-height: 380px; }
   .pen-image-wrapper { height: 340px; }
   .landing-content { padding: 36px 24px; }
@@ -371,7 +377,7 @@ html, body { height: 100%; font-family: var(--font); background: var(--bg); colo
   .btn-action { width: 100%; max-width: 300px; justify-content: center; }
 }
 
-/* ===== 캡처(다운로드/공유)용 숨김 처리 ===== */
+/* ===== 캡처(다운로드/공유)용 숨김 처리 및 애니메이션 강제 정지 ===== */
 .exporting .bead-remove-btn { display: none !important; }
 .exporting .bead-slot:not(.filled) .bead-slot-ring { display: none !important; }
 .exporting .bead-slot-ring { 
@@ -380,3 +386,11 @@ html, body { height: 100%; font-family: var(--font); background: var(--bg); colo
   background: transparent !important; 
 }
 .exporting .slot-plus { display: none !important; }
+/* html2canvas가 clone된 DOM에서 애니메이션을 처음부터 재시작하므로, 
+   opacity: 0, scale: 0 상태가 캡처되는 것을 막기 위해 애니메이션 강제 정지 */
+.exporting .bead-slot img {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: scale(1) rotate(0deg) !important;
+  filter: none !important;
+}

@@ -312,6 +312,15 @@ function renderParts() {
   });
 }
 
+// ── 파츠 좌우 스크롤 (모바일 화살표용) ────────────
+function scrollParts(direction) {
+  const grid = document.getElementById('partsGrid');
+  if (grid) {
+    grid.scrollBy({ left: direction * 150, behavior: 'smooth' });
+  }
+}
+
+
 // ── 드래그 (데스크톱) ────────────────────────────
 function onPartDragStart(e, part) {
   dragPart = part;
