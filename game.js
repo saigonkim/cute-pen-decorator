@@ -424,6 +424,8 @@ function showCompletionPopup() {
 }
 function closePopup() {
   document.getElementById('popupOverlay').style.display = 'none';
+  // 모바일 기기에서 팝업 확인 후 하단 공유/다운로드 영역을 표시합니다.
+  document.querySelector('.game-footer').classList.add('show-mobile');
 }
 
 // ── 푸터 버튼 상태 ───────────────────────────────
@@ -431,6 +433,11 @@ function updateFooter() {
   const full = state.slots.filter(Boolean).length === MAX_BEADS;
   document.getElementById('btnDownload').disabled = !full;
   document.getElementById('btnShare').disabled    = !full;
+
+  // 비즈를 뺐을 경우(full이 아닐 경우) 다시 하단 영역 숨김
+  if (!full) {
+    document.querySelector('.game-footer').classList.remove('show-mobile');
+  }
 }
 
 // ── 공통: 공유용 캔버스(카드) 생성 ────────────────────────
