@@ -273,6 +273,7 @@ html, body { height: 100%; font-family: var(--font); background: var(--bg); colo
   align-self: start; position: sticky; top: 88px;
 }
 .parts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.scroll-btn { display: none; }
 .part-item {
   display: flex; flex-direction: column; align-items: center; gap: 5px;
   padding: 10px 6px; border-radius: 14px; cursor: grab;
